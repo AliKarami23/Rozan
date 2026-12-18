@@ -187,14 +187,14 @@ export async function showSystemNotification(
         await reg.showNotification(title, {
           body,
           tag,
-          icon: '/pwa-192x192.png',
-          badge: '/pwa-192x192.png',
+          icon: './pwa-192x192.png',
+          badge: './pwa-192x192.png',
           requireInteraction: true,
         });
         return true;
       }
     }
-    new Notification(title, { body, tag, icon: '/pwa-192x192.png' });
+    new Notification(title, { body, tag, icon: './pwa-192x192.png' });
     return true;
   } catch {
     return false;

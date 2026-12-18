@@ -1,26 +1,34 @@
-// Rozan Service Worker — handles offline-safe shell caching and Android/iOS notifications
-const CACHE_NAME = 'rozan-shell-v2';
+// Rozan Service Worker — scope-relative for both root domains and GitHub Pages (/Rozan/)
+const CACHE_NAME = 'rozan-shell-v3';
 const SHELL_ASSETS = [
-  '/',
-  '/manifest.webmanifest',
-  '/icon.svg',
-  '/pwa-192x192.png',
-  '/pwa-512x512.png',
-  '/apple-touch-icon.png',
+  './',
+  './manifest.webmanifest',
+  './icon.svg',
+  './pwa-192x192.png',
+  './pwa-512x512.png',
+  './apple-touch-icon.png',
 ];
+
+function getScopeUrl(rel) {
+  return new URL(rel, self.registration.scope).toString();
+}
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(SHELL_ASSETS).catch(() => undefined))
+    caches
+      .open(CACHE_NAME)
+      .then((cache) => cache.addAll(SHELL_ASSETS.map((p) => getScopeUrl(p))).catch(() => undefined))
   );
   self.skipWaiting();
 });
 
 self.addEventListener('activate', (event) => {
   event.waitUntil(
-    caches.keys().then((keys) =>
-      Promise.all(keys.filter((key) => key !== CACHE_NAME).map((key) => caches.delete(key)))
-    )
+    caches
+      .keys()
+      .then((keys) =>
+        Promise.all(keys.filter((key) => key !== CACHE_NAME).map((key) => caches.delete(key)))
+      )
   );
   self.clients.claim();
 });
@@ -31,7 +39,6 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Network-first for HTML navigations so updates load immediately
   if (request.mode === 'navigate') {
     event.respondWith(
       fetch(request)
@@ -40,12 +47,11 @@ self.addEventListener('fetch', (event) => {
           caches.open(CACHE_NAME).then((cache) => cache.put(request, copy)).catch(() => undefined);
           return response;
         })
-        .catch(() => caches.match('/'))
+        .catch(() => caches.match(getScopeUrl('./')))
     );
     return;
   }
 
-  // Stale-while-revalidate for static assets
   event.respondWith(
     caches.match(request).then((cached) => {
       const networkFetch = fetch(request)
@@ -68,13 +74,13 @@ self.addEventListener('message', (event) => {
     event.waitUntil(
       self.registration.showNotification(data.title, {
         body: data.body || '',
-        icon: '/pwa-192x192.png',
-        badge: '/pwa-192x192.png',
+        icon: getScopeUrl('./pwa-192x192.png'),
+        badge: getScopeUrl('./pwa-192x192.png'),
         tag: data.tag || 'rozan-alarm',
         renotify: true,
         requireInteraction: true,
         vibrate: [240, 120, 240, 120, 320],
-        data: { taskId: data.taskId || null, url: '/' },
+        data: { taskId: data.taskId || null, url: getScopeUrl('./') },
       })
     );
   }
@@ -82,7 +88,7 @@ self.addEventListener('message', (event) => {
 
 self.addEventListener('notificationclick', (event) => {
   event.notification.close();
-  const targetUrl = (event.notification.data && event.notification.data.url) || '/';
+  const targetUrl = (event.notification.data && event.notification.data.url) || getScopeUrl('./');
 
   event.waitUntil(
     self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((clientList) => {
