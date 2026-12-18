@@ -1,0 +1,6 @@
+{
+  "name": "Rozan",
+  "description": "A calm, bilingual (Persian RTL & English LTR) daily checklist, habit tracker, Jalali/Gregorian task scheduler, analytics dashboard, and mindfulness app with dark and light modes.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
