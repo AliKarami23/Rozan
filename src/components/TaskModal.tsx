@@ -219,11 +219,11 @@ export function TaskModal({
       role="dialog"
       aria-modal="true"
       aria-labelledby="task-modal-title"
-      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-[#06070f]/75 p-0 sm:p-4 backdrop-blur-md"
+      className="pt-safe-modal fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-[#06070f]/75 px-0 sm:p-4 backdrop-blur-md"
     >
       <form
         onSubmit={handleSubmit}
-        className="app-surface flex max-h-[92dvh] w-full max-w-lg flex-col rounded-t-3xl sm:rounded-3xl shadow-2xl animate-fade-up overflow-hidden"
+        className="app-surface flex max-h-[calc(100dvh-env(safe-area-inset-top,0px)-0.75rem)] sm:max-h-[92dvh] w-full max-w-lg flex-col rounded-t-3xl sm:rounded-3xl shadow-2xl animate-fade-up overflow-hidden pb-safe-modal sm:pb-0"
       >
         {/* Top bar */}
         <div className="flex items-center justify-between gap-3 border-b border-[var(--border-subtle)] px-5 py-4">

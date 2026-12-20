@@ -65,9 +65,9 @@ export function ManageTasksModal({
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
-      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-[#06070f]/75 p-0 sm:p-4 backdrop-blur-md"
+      className="pt-safe-modal fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-[#06070f]/75 px-0 sm:p-4 backdrop-blur-md"
     >
-      <div className="app-surface flex max-h-[88dvh] w-full max-w-xl flex-col overflow-hidden rounded-t-3xl sm:rounded-3xl shadow-2xl animate-fade-up">
+      <div className="app-surface flex max-h-[calc(100dvh-env(safe-area-inset-top,0px)-0.75rem)] sm:max-h-[88dvh] w-full max-w-xl flex-col overflow-hidden rounded-t-3xl sm:rounded-3xl shadow-2xl animate-fade-up">
         <div className="flex items-start justify-between gap-3 border-b border-[var(--border-subtle)] px-5 py-4">
           <div className="min-w-0">
             <h2 id="manage-tasks-title" className="text-lg font-bold text-[var(--text-primary)]">
@@ -148,7 +148,7 @@ export function ManageTasksModal({
           )}
         </div>
 
-        <div className="border-t border-[var(--border-subtle)] p-4">
+        <div className="border-t border-[var(--border-subtle)] px-4 pt-4 pb-safe-modal">
           <button
             type="button"
             onClick={() => {

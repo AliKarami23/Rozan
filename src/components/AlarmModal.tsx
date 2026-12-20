@@ -68,7 +68,7 @@ export function AlarmModal({
       role="alertdialog"
       aria-modal="true"
       aria-labelledby="alarm-dialog-title"
-      className="fixed inset-0 z-[70] flex items-center justify-center bg-[#05060e]/85 p-4 backdrop-blur-lg"
+      className="pt-safe-modal pb-safe-modal fixed inset-0 z-[70] flex items-center justify-center bg-[#05060e]/85 px-4 backdrop-blur-lg"
     >
       <div className="hero-card-gradient relative w-full max-w-sm overflow-hidden rounded-[2rem] p-6 text-center shadow-[0_32px_90px_-16px_rgba(124,58,237,0.65)] animate-fade-up">
         {/* Top dismiss X */}

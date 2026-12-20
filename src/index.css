@@ -186,8 +186,49 @@ body {
   scrollbar-width: none;
 }
 
-.pb-safe {
-  padding-bottom: max(env(safe-area-inset-bottom), 0.5rem);
+/* Mobile Safe-Area Utilities (iPhone Dynamic Island / Notch / Home Indicator) */
+@layer utilities {
+  .pt-safe {
+    padding-top: calc(env(safe-area-inset-top, 0px) + 1rem);
+  }
+
+  .pt-safe-modal {
+    padding-top: calc(env(safe-area-inset-top, 0px) + 0.75rem);
+  }
+
+  .pb-safe {
+    padding-bottom: max(env(safe-area-inset-bottom, 0px), 0.5rem);
+  }
+
+  .pb-safe-modal {
+    padding-bottom: max(env(safe-area-inset-bottom, 0px), 1rem);
+  }
+
+  .pb-main-safe {
+    padding-bottom: calc(6.25rem + env(safe-area-inset-bottom, 0px));
+  }
+
+  .top-safe-toast {
+    top: calc(env(safe-area-inset-top, 0px) + 0.75rem);
+  }
+}
+
+.safe-top-scrim {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: env(safe-area-inset-top, 0px);
+  z-index: 35;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    color-mix(in srgb, var(--bg-canvas) 94%, transparent) 0%,
+    color-mix(in srgb, var(--bg-canvas) 78%, transparent) 65%,
+    transparent 100%
+  );
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
 }
 
 /* Respect reduced motion */

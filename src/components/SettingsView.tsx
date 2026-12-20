@@ -189,7 +189,7 @@ export function SettingsView({
                       setEmailDraft(settings.userEmail);
                       setEditingProfile(true);
                     }}
-                    className="truncate text-start text-lg font-bold text-[var(--text-primary)] hover:underline"
+                    className="block max-w-full truncate text-start text-lg font-bold text-[var(--text-primary)] hover:underline"
                   >
                     {displayName}
                   </button>
@@ -324,7 +324,7 @@ export function SettingsView({
                   <div className="flex items-center justify-between gap-3 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] p-3">
                     <div className="flex items-center gap-2.5 min-w-0">
                       <Bell className="h-4 w-4 shrink-0 text-violet-500" />
-                      <span className="truncate text-xs font-semibold text-[var(--text-primary)]">
+                      <span className="text-xs font-semibold leading-snug text-[var(--text-primary)]">
                         {notificationPermission === 'granted'
                           ? t.alarm.permissionGranted
                           : notificationPermission === 'denied'

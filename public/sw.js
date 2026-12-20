@@ -1,5 +1,5 @@
 // Rozan Service Worker — scope-relative for both root domains and GitHub Pages (/Rozan/)
-const CACHE_NAME = 'rozan-shell-v3';
+const CACHE_NAME = 'rozan-shell-v4';
 const SHELL_ASSETS = [
   './',
   './manifest.webmanifest',

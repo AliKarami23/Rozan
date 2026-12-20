@@ -121,12 +121,17 @@ export default function App() {
     }
   }, [state]);
 
-  // Sync HTML lang, dir, and Tailwind v4 `.dark` class
+  // Sync HTML lang, dir, Tailwind v4 `.dark` class, and mobile status-bar theme-color
   useEffect(() => {
     const root = document.documentElement;
     root.lang = settings.language;
     root.dir = settings.language === 'fa' ? 'rtl' : 'ltr';
     root.classList.toggle('dark', settings.theme === 'dark');
+
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (metaTheme) {
+      metaTheme.setAttribute('content', settings.theme === 'dark' ? '#090a14' : '#f4f5fb');
+    }
   }, [settings.language, settings.theme]);
 
   // Unlock Web Audio on first user interaction for iOS Safari & Android Chrome
@@ -447,6 +452,9 @@ export default function App() {
 
   return (
     <div className="ambient-backdrop min-h-dvh w-full">
+      {/* Subtle fixed status-bar fade for iOS notch / Dynamic Island */}
+      <div className="safe-top-scrim no-print" aria-hidden="true" />
+
       <div className="no-print flex min-h-dvh flex-col lg:flex-row">
         <Navigation
           activeTab={activeTab}
@@ -457,7 +465,7 @@ export default function App() {
           language={settings.language}
         />
 
-        <main className="mx-auto w-full max-w-6xl flex-1 px-4 pt-5 pb-28 sm:px-6 lg:px-10 lg:py-8">
+        <main className="mx-auto w-full max-w-6xl flex-1 px-4 pt-safe pb-main-safe sm:px-6 lg:px-10 lg:py-8">
           {activeTab === 'home' && (
             <HomeView
               tasks={tasks}
@@ -579,7 +587,7 @@ export default function App() {
         <div
           role="status"
           aria-live="polite"
-          className="no-print fixed top-5 left-1/2 z-[60] -translate-x-1/2 animate-fade-up rounded-2xl bg-[var(--bg-surface-elevated)] border border-violet-500/35 px-5 py-3 text-sm font-semibold text-[var(--text-primary)] shadow-2xl whitespace-nowrap"
+          className="no-print top-safe-toast fixed left-1/2 z-[60] -translate-x-1/2 animate-fade-up rounded-2xl bg-[var(--bg-surface-elevated)] border border-violet-500/35 px-5 py-3 text-sm font-semibold text-[var(--text-primary)] shadow-2xl whitespace-nowrap"
         >
           {toast}
         </div>

@@ -40,7 +40,7 @@ export function OnboardingView({
   };
 
   return (
-    <div className="ambient-backdrop flex min-h-dvh w-full items-center justify-center p-4 sm:p-6">
+    <div className="ambient-backdrop flex min-h-dvh w-full items-center justify-center px-4 pt-safe pb-safe sm:p-6">
       <div className="hero-card-gradient w-full max-w-md rounded-3xl p-6 sm:p-8 shadow-2xl animate-fade-up">
         {/* Quick language & theme switches */}
         <div className="mb-6 flex items-center justify-between gap-2">
